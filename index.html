@@ -13,7 +13,7 @@
 <meta name="twitter:title" content="Deepanshu Mehar — d33">
 <meta name="twitter:description" content="Local-first AI systems, Rust, Arch Linux + Hyprland, and measured performance.">
 <meta name="theme-color" content="#0E1110">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1110'/%3E%3Crect x='5' y='8' width='3' height='16' fill='%234D9E78'/%3E%3Ctext x='11' y='21' font-family='monospace' font-size='13' font-weight='700' fill='%23E4E8E5'%3Ed3%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1110'/%3E%3Crect x='5' y='8' width='3' height='16' fill='%23D9944A'/%3E%3Ctext x='11' y='21' font-family='monospace' font-size='13' font-weight='700' fill='%23E4E8E5'%3Ed3%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,8 +27,8 @@
     --muted: rgba(228, 232, 229, 0.62);
     --rule: rgba(228, 232, 229, 0.13);
     --rule-strong: rgba(228, 232, 229, 0.26);
-    --accent: #4D9E78;
-    --accent-soft: rgba(77, 158, 120, 0.1);
+    --accent: #D9944A;
+    --accent-soft: rgba(217, 148, 74, 0.1);
     --accent-ink: #0E1110;
     --ghost-type: rgba(228, 232, 229, 0.045);
     --photo-filter: grayscale(100%) contrast(1.08) brightness(0.95);
@@ -42,8 +42,8 @@
     --muted: rgba(24, 32, 28, 0.64);
     --rule: rgba(24, 32, 28, 0.14);
     --rule-strong: rgba(24, 32, 28, 0.28);
-    --accent: #2E7D5B;
-    --accent-soft: rgba(46, 125, 91, 0.09);
+    --accent: #9B5A18;
+    --accent-soft: rgba(155, 90, 24, 0.09);
     --accent-ink: #F6F7F5;
     --ghost-type: rgba(24, 32, 28, 0.05);
     --photo-filter: grayscale(100%) contrast(1.06) brightness(1);
@@ -801,7 +801,7 @@
   <div class="rail-track" id="railTrack">
     <div class="rail-pacman idle" id="railPac">
       <svg viewBox="0 0 24 24" fill="none">
-        <path class="pac-jaw" id="pacPath" fill="#4D9E78" d="M12 12 L22 7 A10 10 0 1 0 22 17 Z"></path>
+        <path class="pac-jaw" id="pacPath" fill="#D9944A" d="M12 12 L22 7 A10 10 0 1 0 22 17 Z"></path>
       </svg>
     </div>
   </div>
@@ -1154,7 +1154,7 @@
     root.dataset.theme = t;
     const isLight = t === 'light';
     themeBtn.textContent = isLight ? 'Dark' : 'Light';
-    pacPath.setAttribute('fill', isLight ? '#2E7D5B' : '#4D9E78');
+    pacPath.setAttribute('fill', isLight ? '#9B5A18' : '#D9944A');
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', isLight ? '#F6F7F5' : '#0E1110');
     drawHeroPattern();
@@ -1370,7 +1370,7 @@
         if (v < 0.34) continue;
         const x = c * gx + gx * 0.5, y = r * gy + gy * 0.5;
         if (v > 0.94) {
-          ctx.fillStyle = isLight ? '#2E7D5B' : '#4D9E78';
+          ctx.fillStyle = isLight ? '#9B5A18' : '#D9944A';
           ctx.fillRect(x - 3, y - 3, 6, 6);
         } else {
           ctx.fillStyle = isLight ? 'rgba(24, 32, 28, 0.2)' : 'rgba(228, 232, 229, 0.2)';
