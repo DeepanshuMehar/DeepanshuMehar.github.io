@@ -805,28 +805,85 @@
   .cmd-foot { border-top: 1px solid var(--rule); padding: 8px 16px; font-family: var(--font-mono); font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; }
 
   @media (max-width: 960px) {
-    .hero { grid-template-columns: 1fr; align-items: end; align-content: space-between; gap: 24px; padding-top: 40px; }
-    .hero-copy { padding-bottom: 0; }
-    .hero-stage { justify-self: center; max-width: 280px; margin-left: 0; }
-    .eng-hero, .project-row, .stack-grid { grid-template-columns: 1fr; }
+    .path-now { display: none; }
+    .hero {
+      min-height: auto;
+      grid-template-columns: 1fr;
+      align-content: start;
+      gap: 36px;
+      padding-top: clamp(36px, 6vw, 60px);
+      padding-bottom: 0;
+    }
+    .hero-copy { padding-bottom: 0; max-width: 560px; }
+    .hero-stage { justify-self: center; max-width: 340px; margin-left: 0; }
+    .hero-bg-type { font-size: clamp(8rem, 32vw, 15rem); right: 4%; bottom: -2%; }
+    .eng-hero { grid-template-columns: 1fr; gap: 20px; }
+    .project-row { grid-template-columns: 1fr; gap: 22px; }
     .p-visual { justify-content: flex-start; min-height: 90px; }
+    .p-shot { max-width: 560px; }
+    .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
     .arch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .skill-readout { grid-template-columns: 1fr; gap: 6px; }
+    .tool-btn { min-height: 36px; padding: 6px 11px; }
+    .ws-pill { min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+    .sf-btn { min-height: 38px; padding: 7px 12px; }
+    .p-btn, .p-link { display: inline-flex; align-items: center; min-height: 36px; }
+    .skill-btn { padding: 4px 2px; }
   }
   @media (max-width: 680px) {
     :root { --rail-w: 0px; }
     .rail, .nav-links, .path-now { display: none; }
     .mobile-progress { display: block; }
-    .ws-head { grid-template-columns: 48px minmax(0, 1fr); gap: 8px 12px; padding: 14px 16px; }
+    section { padding: 52px 18px; }
+    .hero { padding: 32px 18px 0; gap: 28px; }
+    .hero-name { font-size: clamp(2.65rem, 12vw, 4.1rem); }
+    .hero-sub { font-size: 1rem; margin-top: 16px; }
+    .hero-stage { max-width: 270px; }
+    .ws-head { grid-template-columns: 48px minmax(0, 1fr); gap: 6px 12px; padding: 14px 16px; }
     .ws-date { grid-column: 2; font-size: 10px; }
     .ws-kind { grid-column: 1 / -1; }
     .ws-title { grid-column: 1 / -1; }
     .ws-body p { padding: 0 16px 20px; }
+    .metric-big { font-size: clamp(3.8rem, 18vw, 5.8rem); }
+    .table-wrap { overflow-x: visible; border-top: none; }
+    table.bench { min-width: 0; display: block; }
+    table.bench thead { display: none; }
+    table.bench tbody { display: grid; gap: 12px; }
+    table.bench tr {
+      display: grid;
+      gap: 6px;
+      padding: 14px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+    }
+    table.bench td {
+      display: block;
+      position: relative;
+      padding: 0 0 0 84px;
+      border-bottom: none;
+      font-size: 11.5px;
+      line-height: 1.48;
+    }
+    table.bench td::before {
+      content: attr(data-label);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 76px;
+      color: var(--muted);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
     .arch-grid { grid-template-columns: 1fr; }
     .arch-detail .ad-row { grid-template-columns: 1fr; gap: 2px; }
+    .stack-grid { grid-template-columns: 1fr; gap: 22px; }
     .cs-block { grid-template-columns: 1fr; gap: 4px; }
     .contact-actions { flex-direction: column; align-items: stretch; }
-    .contact-cta, .ghost-btn { justify-content: center; text-align: center; }
+    .contact-cta, .ghost-btn { justify-content: center; text-align: center; min-height: 48px; }
+    .modal-backdrop { padding: 10px; align-items: flex-end; }
+    .modal { max-height: 92svh; }
+    .cmd-backdrop { padding: 10vh 12px 16px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1011,40 +1068,40 @@
         </thead>
         <tbody>
           <tr>
-            <td>RAG retrieval only</td>
-            <td>115 ms (single log)</td>
-            <td class="win">6.4 ms p50 &middot; 346 ms p95 cold</td>
-            <td>20 queries w/ live BGE-small ONNX embed; excludes LLM/TTS</td>
+            <td data-label="Metric">RAG retrieval only</td>
+            <td data-label="Python">115 ms (single log)</td>
+            <td data-label="Rust" class="win">6.4 ms p50 &middot; 346 ms p95 cold</td>
+            <td data-label="Notes">20 queries w/ live BGE-small ONNX embed; excludes LLM/TTS</td>
           </tr>
           <tr>
-            <td>Vector rebuild</td>
-            <td>10,866 ms (65 chunks)</td>
-            <td>1,737 ms (11 chunks)</td>
-            <td><strong>Different workloads</strong> &mdash; not directly comparable</td>
+            <td data-label="Metric">Vector rebuild</td>
+            <td data-label="Python">10,866 ms (65 chunks)</td>
+            <td data-label="Rust">1,737 ms (11 chunks)</td>
+            <td data-label="Notes"><strong>Different workloads</strong> &mdash; not directly comparable</td>
           </tr>
           <tr>
-            <td>Deployment footprint</td>
-            <td>Python env + 143 pkgs (multi-GB)</td>
-            <td class="win">31 MB GUI / 11 MB CLI binary</td>
-            <td>Env vs. stripped LTO binary; external <code>models/</code> reused</td>
+            <td data-label="Metric">Deployment footprint</td>
+            <td data-label="Python">Python env + 143 pkgs (multi-GB)</td>
+            <td data-label="Rust" class="win">31 MB GUI / 11 MB CLI binary</td>
+            <td data-label="Notes">Env vs. stripped LTO binary; external <code>models/</code> reused</td>
           </tr>
           <tr>
-            <td>Hardware probe (cold)</td>
-            <td>N/A</td>
-            <td class="win">19.4 ms</td>
-            <td><code>dex-cli probe</code> wall time</td>
+            <td data-label="Metric">Hardware probe (cold)</td>
+            <td data-label="Python">N/A</td>
+            <td data-label="Rust" class="win">19.4 ms</td>
+            <td data-label="Notes"><code>dex-cli probe</code> wall time</td>
           </tr>
           <tr>
-            <td>TTS (cross-engine)</td>
-            <td>9.5&ndash;17.6 s (Kokoro FP32, warm)</td>
-            <td>96&ndash;139 ms (Piper low, warm CLI)</td>
-            <td><strong>Different engines</strong>; Kokoro Rust cold = 5.55 s (5.95 s audio)</td>
+            <td data-label="Metric">TTS (cross-engine)</td>
+            <td data-label="Python">9.5&ndash;17.6 s (Kokoro FP32, warm)</td>
+            <td data-label="Rust">96&ndash;139 ms (Piper low, warm CLI)</td>
+            <td data-label="Notes"><strong>Different engines</strong>; Kokoro Rust cold = 5.55 s (5.95 s audio)</td>
           </tr>
           <tr>
-            <td>Groq streaming TTFT</td>
-            <td>778 ms</td>
-            <td>306&ndash;858 ms</td>
-            <td><strong>Network-bound</strong> external API (3 keys); not a local win</td>
+            <td data-label="Metric">Groq streaming TTFT</td>
+            <td data-label="Python">778 ms</td>
+            <td data-label="Rust">306&ndash;858 ms</td>
+            <td data-label="Notes"><strong>Network-bound</strong> external API (3 keys); not a local win</td>
           </tr>
         </tbody>
       </table>
@@ -1741,7 +1798,12 @@
     cmdBackdrop.classList.remove('open');
     if (!backdrop.classList.contains('open')) document.body.style.overflow = '';
   }
-  document.getElementById('cmdOpen').addEventListener('click', openCmd);
+  const cmdOpenBtn = document.getElementById('cmdOpen');
+  function syncCmdLabel() {
+    cmdOpenBtn.textContent = window.innerWidth <= 680 ? 'Menu' : 'Ctrl+K';
+  }
+  syncCmdLabel();
+  cmdOpenBtn.addEventListener('click', openCmd);
   cmdBackdrop.addEventListener('click', e => { if (e.target === cmdBackdrop) closeCmd(); });
   cmdInput.addEventListener('input', () => {
     const q = cmdInput.value.trim().toLowerCase();
@@ -1850,7 +1912,7 @@
   window.addEventListener('scroll', () => {
     if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); }
   }, { passive: true });
-  window.addEventListener('resize', () => { drawHeroPattern(); update(); }, { passive: true });
+  window.addEventListener('resize', () => { syncCmdLabel(); drawHeroPattern(); update(); }, { passive: true });
   update();
 })();
 </script>
