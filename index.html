@@ -1108,10 +1108,10 @@
         <button type="button" class="ws-head">
           <span class="ws-num">WS 03</span>
           <span class="ws-date">2025–26</span>
-          <h3 class="ws-title">DEX, d33-rice &amp; ezJioSTB</h3>
+          <h3 class="ws-title">DEX, d33-rice &amp; Jio Side Projects</h3>
         </button>
         <div class="ws-body"><div class="ws-body-inner">
-          <p>Built a local AI assistant with offline RAG and Kokoro TTS, a Lua-based Hyprland desktop with a live Pac-Man Waybar module, and a cross-platform Android 11 STB kit.</p>
+          <p>Built a local AI assistant with offline RAG and Kokoro TTS, a Lua-based Hyprland desktop with a live Pac-Man Waybar module, plus Jio side projects (ezJioSTB &amp; JioLine).</p>
         </div></div>
       </article>
 
@@ -1215,10 +1215,10 @@
 
     <button type="button" class="project-row" data-project="stb">
       <div>
-        <div class="p-meta">03 &mdash; 2026</div>
-        <h3 class="p-title">ezJioSTB</h3>
-        <p class="p-desc">Modular setup kit for the Jio JMSD200A (Android 11) with debloat profiles, CleanYourTV swap, and scripts for Windows, Linux, and Termux.</p>
-        <div class="p-stack">ADB &middot; Bash &middot; PowerShell &middot; Termux</div>
+        <div class="p-meta">03 &mdash; SIDE PROJECTS &middot; 2026</div>
+        <h3 class="p-title">Jio Side Projects</h3>
+        <p class="p-desc">ezJioSTB (Android 11 STB unlock, debloat &amp; app packs) and JioLine (modernized native Android PJSIP landline calling app for JioFiber/AirFiber).</p>
+        <div class="p-stack">ADB &middot; Bash &middot; PowerShell &middot; Termux &middot; Android / PJSIP</div>
       </div>
       <div class="p-visual" aria-hidden="true">
         <svg viewBox="0 0 280 120" fill="none">
@@ -1370,14 +1370,14 @@
       link: 'https://github.com/DeepanshuMehar/d33-rice'
     },
     stb: {
-      path: '~/projects/ezJioSTB',
-      title: 'ezJioSTB (Fork_Ur_STB)',
-      sub: '2026 · Modular Setup Kit for Jio JMSD200A (Android 11)',
+      path: '~/projects/jio-side-projects',
+      title: 'Jio Side Projects',
+      sub: '2026 · ezJioSTB & JioLine (Fork of jf-landline)',
       shot: null,
-      problem: 'The stock Jio JMSD200A ships crowded with carrier bloat and a locked-down launcher, and tweaking it manually over ADB is error-prone.',
-      build: 'Packaged a client-only ADB toolkit with Standard and Aggressive debloat profiles, CleanYourTV 3.7 launcher replacement, Shizuku (UID 2000) setup, and modular app packs wrapped identically for Windows (.bat/PowerShell), Linux (.sh), and Termux.',
-      outcome: 'Repeatable, documented setup from a laptop or Android phone—with recovery guidance, permission repair mode, and optional streaming and emulator packs.',
-      link: 'https://github.com/DeepanshuMehar'
+      problem: 'Carrier-locked Jio hardware ships with bloated STB software, and calling over JioFiber/AirFiber landlines lacked a clean, modern Android 9–16 Telecom-integrated client.',
+      build: 'ezJioSTB bundles cross-platform ADB debloat profiles, CleanYourTV 3.7, and Shizuku (UID 2000) across Windows (.bat/PowerShell), Linux (Bash), and Termux. JioLine modernizes arnab8820/jf-landline (native PJSIP 2.x) with Focus Light/Dark UI, circular-reveal theme toggle, onboarding permissions, Android 9–16 DHCP router discovery fixes, and single-flight provisioning.',
+      outcome: 'Repeatable STB setup from desktop or Android phone, plus a cleaner native calling app registered directly in Android Calling Accounts (with full upstream credit to arnab8820).',
+      link: 'https://github.com/DeepanshuMehar/ezJioSTB'
     },
     stock: {
       path: '~/projects/stock-market-analyzer',
@@ -1403,7 +1403,7 @@
     { name: 'ONNX Runtime', cat: 'ai', status: 'Active', note: 'Local Kokoro TTS synthesis and fast BGE-small embeddings (6.4 ms p50 in Rust).' },
     { name: 'MySQL & SQLite', cat: 'ai', status: 'Solid', note: 'Relational schema design, Django ORM tuning, and SQLite WAL + FTS5.' },
     { name: 'Linux & Hyprland', cat: 'sys', status: 'Core', note: 'Daily Arch Linux driver with Lua-based Hyprland config, Bash scripting, and Waybar modules.' },
-    { name: 'ADB & Termux', cat: 'sys', status: 'Active', note: 'Automated Android 11 device administration in ezJioSTB.' },
+    { name: 'ADB & Termux', cat: 'sys', status: 'Active', note: 'Android 11 STB automation in ezJioSTB and Android testing alongside JioLine.' },
     { name: 'Git', cat: 'sys', status: 'Core', note: 'Version control, modular repository structure, and technical documentation.' },
     { name: 'AWS Fundamentals', cat: 'sys', status: 'Exposure', note: 'Cloud workshop architecture fundamentals (2025).' },
     { name: 'OOP & DSA', cat: 'lang', status: 'Core', note: 'Arrays, searching/sorting, vector analysis, task execution queues, and system architecture.' }
@@ -1616,7 +1616,7 @@
     { label: 'Go to Contact', hint: '~/contact', run: () => document.getElementById('contact').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
     { label: 'Project: DEX & DEX-Native', hint: 'case study', run: () => openProjectModal('dex') },
     { label: 'Project: d33-rice', hint: 'case study', run: () => openProjectModal('rice') },
-    { label: 'Project: ezJioSTB', hint: 'case study', run: () => openProjectModal('stb') },
+    { label: 'Project: Jio Side Projects', hint: 'ezJioSTB · JioLine', run: () => openProjectModal('stb') },
     { label: 'Project: Stock Market Analyzer', hint: 'case study', run: () => openProjectModal('stock') },
     { label: 'Copy email address', hint: 'deepansum404@gmail.com', run: () => copyEmailText(copyBtn) },
     { label: 'Open GitHub', hint: 'external', run: () => window.open('https://github.com/DeepanshuMehar', '_blank', 'noopener') },
