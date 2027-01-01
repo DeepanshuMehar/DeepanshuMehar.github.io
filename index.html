@@ -24,7 +24,7 @@
     --bg-translucent: rgba(14, 17, 16, 0.94);
     --surface: #141917;
     --ink: #E4E8E5;
-    --muted: rgba(228, 232, 229, 0.62);
+    --muted: rgba(228, 232, 229, 0.64);
     --rule: rgba(228, 232, 229, 0.13);
     --rule-strong: rgba(228, 232, 229, 0.26);
     --accent: #D9944A;
@@ -39,7 +39,7 @@
     --bg-translucent: rgba(246, 247, 245, 0.94);
     --surface: #ECEFE9;
     --ink: #18201C;
-    --muted: rgba(24, 32, 28, 0.64);
+    --muted: rgba(24, 32, 28, 0.66);
     --rule: rgba(24, 32, 28, 0.14);
     --rule-strong: rgba(24, 32, 28, 0.28);
     --accent: #9B5A18;
@@ -349,12 +349,21 @@
   .ws-head {
     width: 100%;
     display: grid;
-    grid-template-columns: 62px 86px minmax(0, 1fr);
+    grid-template-columns: 62px 86px minmax(0, 1fr) auto;
     align-items: center;
     gap: 16px;
     padding: 16px 20px;
     text-align: left;
   }
+  .ws-kind {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .ws-pane.active .ws-kind { color: var(--accent); }
   .ws-num { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
   .ws-pane.active .ws-num { color: var(--accent); }
   .ws-date { font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
@@ -435,9 +444,79 @@
     padding: 14px 16px;
     border-left: 2px solid var(--accent);
     background: var(--surface);
-    margin-bottom: 44px;
+    margin-bottom: 18px;
   }
   .eng-meta strong { color: var(--ink); font-weight: 500; }
+  details.method {
+    margin-bottom: 44px;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+  }
+  details.method summary {
+    padding: 11px 16px;
+    cursor: pointer;
+    color: var(--ink);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.method summary::-webkit-details-marker { display: none; }
+  details.method summary::after { content: "+"; color: var(--accent); font-size: 14px; }
+  details.method[open] summary::after { content: "−"; }
+  .method-body {
+    padding: 0 16px 14px;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .method-body p { margin: 10px 0 0; }
+  .method-body strong { color: var(--ink); font-weight: 500; }
+  .arch-detail {
+    margin-top: 12px;
+    padding: 16px 18px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink);
+    line-height: 1.65;
+    display: grid;
+    gap: 8px;
+  }
+  .arch-detail .ad-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+  .arch-detail .ad-k { color: var(--accent); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .arch-detail .ad-v { color: var(--ink); }
+  .arch-detail a { color: var(--accent); border-bottom: 1px solid var(--accent); }
+  .stack-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .sf-btn {
+    padding: 5px 10px;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    transition: color 0.16s var(--ease), border-color 0.16s var(--ease), background 0.16s var(--ease);
+  }
+  .sf-btn:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .sf-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 500; }
+  .stack-cat.hidden { display: none; }
+  .modal-code {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    overflow-x: auto;
+    color: var(--ink);
+  }
 
   /* Interactive DEX-Native Architecture Map */
   .arch-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
@@ -459,15 +538,6 @@
   .arch-node b { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--ink); margin-bottom: 4px; }
   .arch-node.active b { color: var(--accent); }
   .arch-node span { display: block; font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
-  .arch-detail {
-    margin-top: 12px;
-    padding: 12px 16px;
-    border: 1px solid var(--rule);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink);
-    line-height: 1.6;
-  }
   .arch-detail strong { color: var(--accent); }
 
   /* PROJECTS */
@@ -749,9 +819,11 @@
     .mobile-progress { display: block; }
     .ws-head { grid-template-columns: 48px minmax(0, 1fr); gap: 8px 12px; padding: 14px 16px; }
     .ws-date { grid-column: 2; font-size: 10px; }
+    .ws-kind { grid-column: 1 / -1; }
     .ws-title { grid-column: 1 / -1; }
     .ws-body p { padding: 0 16px 20px; }
     .arch-grid { grid-template-columns: 1fr; }
+    .arch-detail .ad-row { grid-template-columns: 1fr; gap: 2px; }
     .cs-block { grid-template-columns: 1fr; gap: 4px; }
     .contact-actions { flex-direction: column; align-items: stretch; }
     .contact-cta, .ghost-btn { justify-content: center; text-align: center; }
@@ -849,6 +921,7 @@
           <span class="ws-num">WS 01</span>
           <span class="ws-date">2023–27</span>
           <h3 class="ws-title">Bhilai Institute of Technology, Raipur</h3>
+          <span class="ws-kind">Education</span>
         </button>
         <div class="ws-body"><div class="ws-body-inner">
           <p>B.Tech in Computer Science &amp; Engineering. Foundations in OOP, DSA, operating systems, Linux fundamentals, and relational databases.</p>
@@ -860,6 +933,7 @@
           <span class="ws-num">WS 02</span>
           <span class="ws-date">Jul 2025</span>
           <h3 class="ws-title">CTTC Bhubaneswar</h3>
+          <span class="ws-kind">Internship</span>
         </button>
         <div class="ws-body"><div class="ws-body-inner">
           <p>Internship focused on Python fundamentals and core machine learning concepts in a structured engineering environment.</p>
@@ -871,6 +945,7 @@
           <span class="ws-num">WS 03</span>
           <span class="ws-date">2025–26</span>
           <h3 class="ws-title">DEX, d33-rice &amp; Jio Side Projects</h3>
+          <span class="ws-kind">Projects</span>
         </button>
         <div class="ws-body"><div class="ws-body-inner">
           <p>Built a local-first AI assistant with offline RAG and Kokoro/Piper TTS, a Lua-based Hyprland desktop with a live Pac-Man Waybar module, plus Jio side projects (ezJioSTB &amp; JioLine).</p>
@@ -882,6 +957,7 @@
           <span class="ws-num">WS 04</span>
           <span class="ws-date">Jun 2026</span>
           <h3 class="ws-title">RAYS IT &amp; Design World, Raipur</h3>
+          <span class="ws-kind">Internship</span>
         </button>
         <div class="ws-body"><div class="ws-body-inner">
           <p>AI internship covering architecture, reasoning, and intelligent systems for autonomous decision-making.</p>
@@ -893,6 +969,7 @@
           <span class="ws-num">WS 05</span>
           <span class="ws-date">Now</span>
           <h3 class="ws-title">Rewriting DEX-Native in Rust &amp; Exploring Electron</h3>
+          <span class="ws-kind">Exploration</span>
         </button>
         <div class="ws-body"><div class="ws-body-inner">
           <p>Moving past Python prototypes into compiled native tooling with Iced 0.14, Tokio, SQLite (WAL + FTS5), and ONNX Runtime while exploring Electron.</p>
@@ -930,32 +1007,70 @@
     <div class="table-wrap">
       <table class="bench">
         <thead>
-          <tr><th>Metric</th><th>Python Baseline</th><th>DEX-Native (Rust --release)</th><th>Context</th></tr>
+          <tr><th>Measurement</th><th>Python Baseline</th><th>DEX-Native (Rust --release)</th><th>Comparability &amp; Notes</th></tr>
         </thead>
         <tbody>
-          <tr><td>RAG query latency</td><td>115 ms</td><td class="win">6.4 ms p50</td><td>20 queries; cold first query 346 ms p95</td></tr>
-          <tr><td>RAG vector rebuild</td><td>10,866 ms (65 chunks)</td><td class="win">1,737 ms (11 chunks)</td><td>Incremental SQLite upsert (different chunk counts)</td></tr>
-          <tr><td>Binary size (GUI / CLI)</td><td>Python + 143 pkgs (multi-GB)</td><td class="win">31 MB / 11 MB</td><td>Stripped, thin LTO; external models reused</td></tr>
-          <tr><td>Hardware probe cold</td><td>N/A</td><td class="win">19.4 ms</td><td><code>dex-cli probe</code> wall time</td></tr>
-          <tr><td>Piper lessac-low TTS</td><td>9,536&ndash;17,635 ms (Kokoro warm)</td><td class="win">96&ndash;139 ms CLI</td><td>16 kHz warm daemon, RTF = 0.05&times;</td></tr>
-          <tr><td>Groq streaming TTFT</td><td>778 ms</td><td>306&ndash;858 ms</td><td>Network-bound (3 keys healthy)</td></tr>
+          <tr>
+            <td>RAG retrieval only</td>
+            <td>115 ms (single log)</td>
+            <td class="win">6.4 ms p50 &middot; 346 ms p95 cold</td>
+            <td>20 queries w/ live BGE-small ONNX embed; excludes LLM/TTS</td>
+          </tr>
+          <tr>
+            <td>Vector rebuild</td>
+            <td>10,866 ms (65 chunks)</td>
+            <td>1,737 ms (11 chunks)</td>
+            <td><strong>Different workloads</strong> &mdash; not directly comparable</td>
+          </tr>
+          <tr>
+            <td>Deployment footprint</td>
+            <td>Python env + 143 pkgs (multi-GB)</td>
+            <td class="win">31 MB GUI / 11 MB CLI binary</td>
+            <td>Env vs. stripped LTO binary; external <code>models/</code> reused</td>
+          </tr>
+          <tr>
+            <td>Hardware probe (cold)</td>
+            <td>N/A</td>
+            <td class="win">19.4 ms</td>
+            <td><code>dex-cli probe</code> wall time</td>
+          </tr>
+          <tr>
+            <td>TTS (cross-engine)</td>
+            <td>9.5&ndash;17.6 s (Kokoro FP32, warm)</td>
+            <td>96&ndash;139 ms (Piper low, warm CLI)</td>
+            <td><strong>Different engines</strong>; Kokoro Rust cold = 5.55 s (5.95 s audio)</td>
+          </tr>
+          <tr>
+            <td>Groq streaming TTFT</td>
+            <td>778 ms</td>
+            <td>306&ndash;858 ms</td>
+            <td><strong>Network-bound</strong> external API (3 keys); not a local win</td>
+          </tr>
         </tbody>
       </table>
     </div>
 
     <div class="eng-meta">
-      <strong>Host:</strong> Arch Linux (7.3.10-arch1-1 x86_64) &middot; Intel Core i5-10310U (4c/8t @ 1.70 GHz) &middot; Intel UHD (Mesa 26.3.3 Vulkan) &middot; 7,691 MB RAM &middot; Wayland (Hyprland).<br>
-      <strong>Not yet measured:</strong> Idle GUI RAM (<code>VmRSS</code>), idle CPU/GPU%, GUI cold-spawn to first frame, and local GGUF tokens/s. Resume notes &lt;200 ms intent routing for the Python two-stage classifier; no separate logged run count is claimed here.
+      <strong>Host:</strong> Arch Linux (<code>7.3.10-arch1-1 x86_64</code>) &middot; Intel Core i5-10310U (4c/8t @ 1.70 GHz) &middot; Intel UHD (Mesa 26.3.3 Vulkan) &middot; 7,691 MB RAM &middot; Wayland (Hyprland).
     </div>
 
+    <details class="method">
+      <summary>Methodology, dataset &amp; unmeasured limitations</summary>
+      <div class="method-body">
+        <p><strong>Baseline source:</strong> Python figures are taken verbatim from <code>DEX/logs.txt</code> (2026-09-14). Line 31 confirms Python already initialized the ONNX embedding engine; line 141 records a single <code>[TIMING] vector_db: 0.115s</code> query.</p>
+        <p><strong>Rust RAG run:</strong> 20 queries executed live with BGE-small ONNX embedding on the stripped <code>--release</code> build (<code>lto = "thin"</code>, <code>codegen-units = 1</code>). Median <code>6.4 ms p50</code>; cold first query <code>346 ms p95</code>. Measures retrieval only, not full chat turn or TTS.</p>
+        <p><strong>Vector rebuild caveat:</strong> Python indexed 65 chunks in 10,866 ms; Rust ran an incremental SQLite upsert over 11 learning chunks in 1,737 ms. Shown transparently as different workloads, not an apples-to-apples speedup.</p>
+        <p><strong>TTS caveat:</strong> Comparing Piper <code>lessac-low</code> (16 kHz, RTF 0.05&times;) against Kokoro FP32 (311 MB, 24 kHz) is a model/engine change, not a pure Rust speedup. Same-engine Kokoro FP32 in Rust measured 5,554 ms cold for 5.95 s of <code>af_bella</code> audio.</p>
+        <p><strong>Not yet measured:</strong> Interactive GUI cold-spawn to first frame, idle <code>VmRSS</code> after 60 s, idle CPU/GPU%, and local GGUF tokens/s. Resume notes &lt;200 ms intent routing for the Python classifier; no separate logged run count is claimed here.</p>
+      </div>
+    </details>
+
     <div class="arch-head">
-      <h3>DEX-Native Runtime Architecture</h3>
-      <span>Click any crate to inspect its boundary</span>
+      <h3>DEX-Native Workspace Architecture (17 Crates)</h3>
+      <span>Intent Router, Command Bus &amp; Scheduler live inside dex-core</span>
     </div>
     <div class="arch-grid" id="archGrid"></div>
-    <div class="arch-detail" id="archDetail">
-      <strong>dex-core</strong> &mdash; Two-stage intent router, orchestrator, typed <code>mpsc</code> / <code>broadcast</code> command bus, and background task scheduler. Zero HTTP server between UI and backend.
-    </div>
+    <div class="arch-detail" id="archDetail"></div>
   </section>
 
   <!-- PROJECTS -->
@@ -1051,6 +1166,7 @@
   <!-- STACK -->
   <section id="stack" data-path="~/stack">
     <div class="section-meta" data-draw><strong>04</strong>Stack</div>
+    <div class="stack-filters" id="stackFilters" role="tablist" aria-label="Filter stack categories"></div>
     <div class="stack-grid" id="stackGrid"></div>
     <div class="skill-readout">
       <strong id="insStat">Python &middot; Primary</strong>
@@ -1174,32 +1290,108 @@
   const initialTheme = savedTheme === 'light' ? 'light' : 'dark';
   themeBtn.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
 
-  // DEX-Native architecture nodes (verified from docs/03_system_architecture.md)
+  // DEX-Native architecture nodes (verified directly from Cargo.toml & crates/*/src/)
   const ARCH = [
-    { name: 'dex-ui', role: 'Iced 0.14 + wgpu GUI', detail: 'Main-thread native desktop & compact window, WGSL orb widget, and ksni D-Bus system tray. Communicates via typed channels with zero HTTP.' },
-    { name: 'dex-core', role: 'Router & Event Bus', detail: 'Two-stage intent router, orchestrator, typed mpsc/broadcast command bus, and background task scheduler keeping UI non-blocking.' },
-    { name: 'dex-hardware', role: 'Capability Detector', detail: 'Probes CPU/SIMD, RAM, GPU/VRAM, battery, and Wayland/Hyprland session (19.4 ms cold) to pick Low / Balanced / High policy.' },
-    { name: 'dex-rag', role: 'ONNX Embeddings', detail: 'BGE-small ONNX runtime + Rust tokenizers. Measured at 6.4 ms p50 across 20 live queries on i5-10310U.' },
-    { name: 'dex-cloud / local-llm', role: 'Providers', detail: 'Groq streaming client with round-robin key rotation alongside lazy llama-cpp-2 GGUF local model trait boundary.' },
-    { name: 'dex-voice / vision', role: 'TTS, STT & Camera', detail: 'Kokoro v1.0 ONNX & Piper warm daemon TTS (96–139 ms CLI), whisper-rs STT, and nokhwa V4L2 camera capture.' },
-    { name: 'dex-storage', role: 'SQLite WAL + FTS5', detail: 'Single-file database holding sessions, messages, memory chunks, and incremental vector updates—migrates legacy Python JSON chats.' },
-    { name: 'dex-automation', role: 'OS Control & Tasks', detail: 'App launching, volume/media controls, screen lock, screenshot fallback (xcap / grim), and web search (Tavily).' },
-    { name: 'dex-cli', role: 'IPC & Probe (11 MB)', detail: 'Lightweight headless client for Hyprland keybind toggling (`dex-cli toggle`), hardware probing, reindexing, and speech tests.' }
+    {
+      name: 'dex-core',
+      role: 'Router, Bus & Orchestrator',
+      modules: 'lib.rs, brain.rs (Intent Router), orchestrator.rs (Task Scheduler & Event Bus)',
+      deps: 'dex-events, dex-config, dex-hardware, dex-storage, dex-rag, dex-cloud, dex-local-llm, dex-voice, dex-vision, dex-automation, dex-platform, tokio, regex',
+      io: 'In: typed UserCommand · Out: streamed UIEvent over mpsc / broadcast channels',
+      decision: 'Intent Router, Command Bus, and Scheduler are internal modules inside dex-core rather than separate crates—keeps IPC simple with zero HTTP overhead.'
+    },
+    {
+      name: 'dex-ui',
+      role: 'Native GUI (Iced 0.14)',
+      modules: 'lib.rs, orb.rs, orb.svg, theme.rs, icons.rs',
+      deps: 'iced 0.14 (wgpu, tokio, canvas, svg), dex-events, dex-core',
+      io: 'In: UIEvent stream · Out: UserCommand messages to dex-core',
+      decision: 'Pure UI thread rendering with wgpu—no Electron, WebView, or localhost server. Orb idles down when inactive.'
+    },
+    {
+      name: 'dex-rag',
+      role: 'ONNX Embeddings & Retrieval',
+      modules: 'lib.rs (BGE-small ONNX + tokenizer pipeline)',
+      deps: 'ort 2.0.0-rc.15, tokenizers 0.21, ndarray 0.16, dex-storage',
+      io: 'In: query text / docs · Out: ranked memory chunks (6.4 ms p50)',
+      decision: 'Optional onnx-embed feature flag lets low-resource builds stay lean while avoiding PyTorch runtime weight.'
+    },
+    {
+      name: 'dex-storage',
+      role: 'SQLite WAL + FTS5',
+      modules: 'lib.rs (schema, migrations, session & chunk stores)',
+      deps: 'rusqlite 0.32 (bundled), dex-events',
+      io: 'In: chats, docs, embeddings · Out: persisted single-file dex.db',
+      decision: 'Single embedded SQLite file with incremental upsert avoids full vector rebuilds on startup and imports legacy Python JSON history.'
+    },
+    {
+      name: 'dex-voice',
+      role: 'Local TTS & Audio',
+      modules: 'lib.rs, kokoro.rs, piper.rs',
+      deps: 'ort (optional local-tts), cpal 0.15, rodio 0.20, hound 3.5',
+      io: 'In: streamed text chunks · Out: 16/24 kHz WAV playback',
+      decision: 'Prefers warm Piper lessac-low daemon (96–139 ms CLI) for instant first-phrase speech; falls back to Kokoro ONNX.'
+    },
+    {
+      name: 'dex-hardware',
+      role: 'Capability Prober',
+      modules: 'lib.rs (CPU, RAM, GPU, battery, display server probe)',
+      deps: 'sysinfo 0.33, starship-battery 0.10',
+      io: 'In: OS telemetry · Out: Low / Balanced / High execution policy',
+      decision: 'Cold probe runs in 19.4 ms on i5-10310U and selects conservative defaults automatically on integrated graphics / 8 GB RAM.'
+    },
+    {
+      name: 'dex-automation',
+      role: 'OS Actions & Capture',
+      modules: 'lib.rs (app launch, media, lock, screenshots)',
+      deps: 'open 5.3, xcap 0.11, image 0.25, dex-platform',
+      io: 'In: structured task intent · Out: action status / captured image',
+      decision: 'Delegates OS specifics to dex-platform so Wayland/Hyprland (grim fallback) and Windows stay cleanly isolated.'
+    },
+    {
+      name: 'dex-cli',
+      role: 'Headless IPC Client (11 MB)',
+      modules: 'main.rs (probe, models, reindex, speak, chat, toggle)',
+      deps: 'dex-core, dex-hardware, dex-storage, tokio',
+      io: 'In: CLI subcommand · Out: Unix IPC signal or stdout diagnostics',
+      decision: 'Lets Hyprland keybinds toggle the running GUI instantly without spawning a second heavy process.'
+    },
+    {
+      name: 'Supporting Crates (9)',
+      role: 'Shared Workspace Boundaries',
+      modules: 'dex-events, dex-config, dex-models, dex-cloud, dex-search, dex-local-llm, dex-vision, dex-platform, dex-app',
+      deps: 'reqwest (rustls), llama-cpp-2 (optional), whisper-rs (optional), nokhwa, toml, serde',
+      io: 'Typed DTOs, TOML config, Groq/Tavily providers, GGUF/camera adapters',
+      decision: 'Feature-gated heavy backends keep default builds small (31 MB stripped release GUI binary) on 8 GB laptops.'
+    }
   ];
   const archGrid = document.getElementById('archGrid');
   const archDetail = document.getElementById('archDetail');
+  function renderArch(n) {
+    archDetail.innerHTML = `
+      <div class="ad-row"><span class="ad-k">Component</span><span class="ad-v"><strong>${n.name}</strong> &mdash; ${n.role}</span></div>
+      <div class="ad-row"><span class="ad-k">Modules</span><span class="ad-v">${n.modules}</span></div>
+      <div class="ad-row"><span class="ad-k">Dependencies</span><span class="ad-v">${n.deps}</span></div>
+      <div class="ad-row"><span class="ad-k">Input / Output</span><span class="ad-v">${n.io}</span></div>
+      <div class="ad-row"><span class="ad-k">Decision</span><span class="ad-v">${n.decision}</span></div>
+      <div class="ad-row"><span class="ad-k">Source</span><span class="ad-v"><a href="https://github.com/DeepanshuMehar/DEX" target="_blank" rel="noopener">DEX baseline on GitHub &rarr;</a> (DEX-Native Rust workspace is local)</span></div>
+    `;
+  }
   ARCH.forEach((n, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'arch-node' + (i === 1 ? ' active' : '');
+    b.className = 'arch-node' + (i === 0 ? ' active' : '');
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
     b.innerHTML = `<b>${n.name}</b><span>${n.role}</span>`;
     b.addEventListener('click', () => {
-      archGrid.querySelectorAll('.arch-node').forEach(x => x.classList.remove('active'));
+      archGrid.querySelectorAll('.arch-node').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
       b.classList.add('active');
-      archDetail.innerHTML = `<strong>${n.name}</strong> &mdash; ${n.detail}`;
+      b.setAttribute('aria-pressed', 'true');
+      renderArch(n);
     });
     archGrid.appendChild(b);
   });
+  renderArch(ARCH[0]);
 
   // Projects (verified against local repos & GitHub)
   const PROJECTS = {
@@ -1226,7 +1418,8 @@
       ],
       problem: 'Static Linux themes lose contrast across wallpapers, waste GPU work on integrated laptops, and scatter config across unrelated tools.',
       build: 'Lua-based Hyprland v0.57 setup with three wallpaper-adaptive Waybar panels, a synced Theme Manager (Rofi, SwayNC, GTK3, cava, clock-rs), power-aware hyprpower toggle, ananicy-cpp rules, and a custom native GTK3 module (libwaybar_pacman.so).',
-      outcome: 'One cohesive laptop desktop tested on Intel UHD graphics with adaptive palette caching, Rofi dropdown applets, and Pac-Man: The Last Stand animating live Waybar widgets.',
+      outcome: 'One cohesive laptop desktop tested on Intel UHD graphics (Hyprland v0.57.2, Waybar 0.16.0) with adaptive palette caching, Rofi dropdown applets, and Pac-Man: The Last Stand animating live Waybar widgets.',
+      cmd: 'git clone https://github.com/DeepanshuMehar/d33-rice.git && cd d33-rice && ./install.sh --dry-run',
       link: 'https://github.com/DeepanshuMehar/d33-rice'
     },
     stb: {
@@ -1251,50 +1444,58 @@
     }
   };
 
-  // Stack organized into 5 clear categories
+  // Stack organized into 6 meaningful categories with interactive category filtering
   const STACK = [
-    { cat: 'Programming', items: [
-      { n: 'Python', s: 'Primary', d: 'Core language for DEX, FastAPI streaming, ML pipelines, and automation.' },
-      { n: 'Rust', s: 'Learning', d: 'Actively learning via DEX-Native (Iced, Tokio, SQLite, ONNX Runtime).' },
+    { cat: 'Programming Languages', items: [
+      { n: 'Python', s: 'Primary', d: 'Core language for DEX, FastAPI streaming, ML pipelines, and automation scripts.' },
+      { n: 'Rust', s: 'Learning', d: 'Actively learning via DEX-Native (17-crate Cargo workspace, Iced, Tokio, ONNX Runtime).' },
       { n: 'C++ / C', s: 'Solid', d: 'DSA implementations, systems fundamentals, and memory awareness.' },
       { n: 'Java', s: 'Solid', d: 'OOP coursework and structured problem solving.' },
       { n: 'Bash / PowerShell', s: 'Active', d: 'Cross-platform automation in d33-rice and ezJioSTB.' },
       { n: 'Lua', s: 'Active', d: 'Hyprland v0.57 desktop configuration in d33-rice.' }
     ]},
-    { cat: 'AI & Backend', items: [
+    { cat: 'AI & Machine Learning', items: [
+      { n: 'ONNX Runtime', s: 'Active', d: 'BGE-small embeddings (6.4 ms p50 in Rust) and Kokoro-ONNX / Piper TTS.' },
+      { n: 'FAISS & RAG', s: 'Core', d: 'Local semantic memory retrieval for offline AI context.' },
+      { n: 'TensorFlow', s: 'Exposure', d: 'Core ML training and modeling exploration.' },
+      { n: 'Yahoo Finance / ML', s: 'Project', d: 'Market data modeling and trend visualization in Stock Market Analyzer.' }
+    ]},
+    { cat: 'Backend Development', items: [
       { n: 'FastAPI', s: 'Core', d: 'SSE streaming, mode toggles, and async task queues in DEX.' },
       { n: 'Django', s: 'Solid', d: 'Full-stack MVC backends, auth, and ORM optimization.' },
-      { n: 'ONNX Runtime', s: 'Active', d: 'BGE-small embeddings (6.4 ms p50 in Rust) and Kokoro-ONNX TTS.' },
-      { n: 'FAISS & RAG', s: 'Core', d: 'Local semantic memory retrieval for offline AI context.' },
-      { n: 'TensorFlow', s: 'Exposure', d: 'Core ML training and modeling exploration.' }
-    ]},
-    { cat: 'Systems & Linux', items: [
-      { n: 'Arch Linux', s: 'Daily', d: 'Primary laptop OS running Wayland and Hyprland.' },
-      { n: 'Hyprland / Waybar', s: 'Active', d: 'Lua-based tiling WM with custom GTK3 Waybar modules.' },
-      { n: 'ADB & Termux', s: 'Active', d: 'Android 11 STB automation in ezJioSTB and JioLine testing.' },
-      { n: 'Windows 11', s: 'Daily', d: 'Secondary desktop PC environment and PowerShell scripts.' }
+      { n: 'SQLite (WAL/FTS5)', s: 'Active', d: 'Embedded storage and incremental indexing in DEX-Native.' },
+      { n: 'MySQL', s: 'Solid', d: 'Relational schema design and query optimization.' }
     ]},
     { cat: 'Desktop Development', items: [
       { n: 'Iced 0.14 / wgpu', s: 'Active', d: 'Native GPU-accelerated GUI for DEX-Native (Rust).' },
       { n: 'PyQt5', s: 'Solid', d: 'Interactive desktop GUI in Stock Market Analyzer.' },
-      { n: 'Electron', s: 'Exploring', d: 'Currently learning cross-platform desktop app workflows.' },
-      { n: 'GTK3', s: 'Active', d: 'Native Waybar Easter egg module (libwaybar_pacman.so).' }
+      { n: 'GTK3', s: 'Active', d: 'Native Waybar Easter egg module (libwaybar_pacman.so).' },
+      { n: 'Electron', s: 'Exploring', d: 'Currently learning cross-platform desktop app workflows.' }
+    ]},
+    { cat: 'Systems & Linux', items: [
+      { n: 'Arch Linux', s: 'Daily', d: 'Primary laptop OS running Wayland and Hyprland.' },
+      { n: 'Hyprland / Waybar', s: 'Active', d: 'Lua-based tiling WM with wallpaper-adaptive floating panels.' },
+      { n: 'ADB & Termux', s: 'Active', d: 'Android 11 STB automation in ezJioSTB and JioLine testing.' },
+      { n: 'Windows 11', s: 'Daily', d: 'Secondary desktop PC environment and PowerShell scripts.' }
     ]},
     { cat: 'Tools & Infrastructure', items: [
-      { n: 'SQLite (WAL/FTS5)', s: 'Active', d: 'Embedded storage and incremental indexing in DEX-Native.' },
-      { n: 'MySQL', s: 'Solid', d: 'Relational schema design and query optimization.' },
-      { n: 'Git & GitHub', s: 'Core', d: 'Daily version control, docs, and Cloudflare/GitHub Pages.' },
+      { n: 'Git & GitHub', s: 'Core', d: 'Daily version control, documentation, and GitHub Pages.' },
+      { n: 'Cloudflare Pages', s: 'Active', d: 'Static hosting for d33-dev.pages.dev.' },
       { n: 'AWS Fundamentals', s: 'Exposure', d: 'Cloud architecture fundamentals (2025 workshop).' },
       { n: 'Documentation', s: 'Core', d: 'Manual and AI-assisted technical software documentation.' }
     ]}
   ];
 
+  const stackFilters = document.getElementById('stackFilters');
   const stackGrid = document.getElementById('stackGrid');
   const insStat = document.getElementById('insStat');
   const insNote = document.getElementById('insNote');
+  const catEls = [];
+
   STACK.forEach((group, gi) => {
     const col = document.createElement('div');
     col.className = 'stack-cat';
+    col.dataset.cat = group.cat;
     col.innerHTML = `<h3>${group.cat}</h3>`;
     const row = document.createElement('div');
     row.className = 'stack-items';
@@ -1302,10 +1503,12 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'skill-btn' + (gi === 0 && ii === 0 ? ' selected' : '');
+      btn.setAttribute('aria-pressed', gi === 0 && ii === 0 ? 'true' : 'false');
       btn.textContent = item.n;
       btn.addEventListener('click', () => {
-        stackGrid.querySelectorAll('.skill-btn').forEach(x => x.classList.remove('selected'));
+        stackGrid.querySelectorAll('.skill-btn').forEach(x => { x.classList.remove('selected'); x.setAttribute('aria-pressed', 'false'); });
         btn.classList.add('selected');
+        btn.setAttribute('aria-pressed', 'true');
         insStat.textContent = `${item.n} · ${item.s}`;
         insNote.textContent = item.d;
       });
@@ -1313,6 +1516,23 @@
     });
     col.appendChild(row);
     stackGrid.appendChild(col);
+    catEls.push(col);
+  });
+
+  ['All', ...STACK.map(g => g.cat)].forEach((label, idx) => {
+    const f = document.createElement('button');
+    f.type = 'button';
+    f.className = 'sf-btn' + (idx === 0 ? ' active' : '');
+    f.setAttribute('role', 'tab');
+    f.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+    f.textContent = label;
+    f.addEventListener('click', () => {
+      stackFilters.querySelectorAll('.sf-btn').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); });
+      f.classList.add('active');
+      f.setAttribute('aria-selected', 'true');
+      catEls.forEach(el => el.classList.toggle('hidden', label !== 'All' && el.dataset.cat !== label));
+    });
+    stackFilters.appendChild(f);
   });
 
   // Tile reveal shutter
@@ -1425,13 +1645,16 @@
   }
   copyBtn.addEventListener('click', copyEmailText);
 
-  // Modal
+  // Modal with focus restoration
   const backdrop = document.getElementById('modalBackdrop');
   const modalBody = document.getElementById('modalBody');
   const modalPath = document.getElementById('modalPath');
+  const modalCloseBtn = document.getElementById('modalClose');
+  let lastFocus = null;
   function openProjectModal(key) {
     const p = PROJECTS[key];
     if (!p) return;
+    lastFocus = document.activeElement;
     modalPath.textContent = p.path;
     const shotHtml = p.shots
       ? `${p.shots.length > 1 ? `<div class="shot-tabs">${p.shots.map((s, i) => `<button type="button" class="shot-tab${i === 0 ? ' on' : ''}" data-shot="${i}">${s.label}</button>`).join('')}</div>` : ''}<div class="modal-shot"><img id="modalActiveShot" src="${p.shots[0].src}" alt="${p.shots[0].alt}"></div>`
@@ -1444,6 +1667,7 @@
         <div class="cs-block"><span class="cs-label">Problem</span><p>${p.problem}</p></div>
         <div class="cs-block"><span class="cs-label">Build</span><p>${p.build}</p></div>
         <div class="cs-block"><span class="cs-label">Outcome</span><p>${p.outcome}</p></div>
+        ${p.cmd ? `<div class="cs-block"><span class="cs-label">Install</span><div><pre class="modal-code">${p.cmd}</pre></div></div>` : ''}
       </div>
       <a class="modal-link" href="${p.link}" target="_blank" rel="noopener">View repository &rarr;</a>
     `;
@@ -1459,10 +1683,16 @@
     }
     backdrop.classList.add('open');
     document.body.style.overflow = 'hidden';
+    setTimeout(() => modalCloseBtn.focus(), 20);
   }
   document.querySelectorAll('[data-project]').forEach(el => el.addEventListener('click', () => openProjectModal(el.dataset.project)));
-  function closeModal() { backdrop.classList.remove('open'); document.body.style.overflow = ''; }
-  document.getElementById('modalClose').addEventListener('click', closeModal);
+  function closeModal() {
+    if (!backdrop.classList.contains('open')) return;
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  modalCloseBtn.addEventListener('click', closeModal);
   backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
 
   // Command palette
